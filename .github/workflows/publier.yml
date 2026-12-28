@@ -1,0 +1,30 @@
+name: Publier sur WordPress.org
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "essai : montre la liste, n'envoie rien. publier : envoie."
+        type: choice
+        options: [essai, publier]
+        default: essai
+
+permissions: {}
+
+concurrency: publier
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fichiers
+        run: |
+          git clone -q "https://github.com/$GITHUB_REPOSITORY" src
+          git -C src checkout -q "$GITHUB_SHA"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq subversion
+      - name: Envoi
+        env:
+          MODE: ${{ inputs.mode }}
+          SVN_PASSWORD: ${{ inputs.mode == 'publier' && secrets.SVN_PASSWORD || '' }}
+        run: bash src/publier.sh
