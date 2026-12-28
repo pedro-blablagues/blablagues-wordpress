@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blablagues/blablague",
+	"version": "1.0.0",
+	"title": "Blablagues",
+	"category": "widgets",
+	"description": "A random French joke, picture, video or odd news story from blablagues.net.",
+	"keywords": [ "blagues", "blague", "joke", "humour" ],
+	"textdomain": "blablagues",
+	"attributes": {
+		"rub": { "type": "string", "default": "" },
+		"draw": { "type": "string", "default": "" },
+		"cat": { "type": "string", "default": "" },
+		"cat_ex": { "type": "string", "default": "" },
+		"day": { "type": "string", "default": "" },
+		"max_width": { "type": "string", "default": "" },
+		"max_height": { "type": "string", "default": "" },
+		"bord": { "type": "string", "default": "" },
+		"arrondi": { "type": "string", "default": "" },
+		"ombre": { "type": "string", "default": "" },
+		"fond": { "type": "string", "default": "" },
+		"texte": { "type": "string", "default": "" },
+		"bordure": { "type": "string", "default": "" },
+		"theme": { "type": "string", "default": "" },
+		"bouton": { "type": "string", "default": "" },
+		"anim": { "type": "string", "default": "" }
+	},
+	"example": {
+		"viewportWidth": 500,
+		"attributes": { "rub": "blagues" }
+	},
+	"supports": {
+		"align": [ "left", "center", "right", "wide" ],
+		"html": false,
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./editor.js",
+	"editorStyle": "file:./editor.css"
+}
